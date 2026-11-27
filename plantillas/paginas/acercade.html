@@ -1,5 +1,12 @@
-<h1>Acerca de</h1>
+{% extends 'base.html' %}
 
-<p>Hola mi nombre es {{ nombre }} y mi edad es {{ edad }} años</p>
+{% block titulo %}Acerca de | Sitio Personal{% endblock titulo %}
+
+{% block contenido %}
+<h1>Acerca de mí</h1>
+
+<p>Hola, mi nombre es {{ nombre }} y mi edad es {{ edad }} años.</p>
+<p>Soy estudiante de Ingeniería en Sistemas Computacionales apasionado por el desarrollo web con Python y Django.</p>
 
 {% comment %}Esto es solo un comentario, no debería aparecer en la página.{% endcomment %}
+{% endblock contenido %}
