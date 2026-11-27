@@ -1,12 +1,51 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.views.generic import TemplateView
 
-# Create your views here.
 
-def vista_pagina_inicio(request):
-    return HttpResponse('Pagina Inicio')
+class VistaPaginaInicio(TemplateView):
+    template_name = "paginas/inicio.html"
 
-def vista_pagina_acercade(request):
-    contexto = {'nombre': 'Alicia', 'edad': 26}
-    return render(request, 'paginas/acercade.html', contexto)
 
+class VistaPaginaAcercaDe(TemplateView):
+    template_name = "paginas/acercade.html"
+
+    def get_context_data(self, **kwargs):
+        contexto = super().get_context_data(**kwargs)
+        contexto["nombre"] = "Erick Gabriel Pérez Castro"
+        contexto["edad"] = 21
+        return contexto
+
+
+class VistaPaginaProyectos(TemplateView):
+    template_name = "paginas/proyectos.html"
+
+    def get_context_data(self, **kwargs):
+        contexto = super().get_context_data(**kwargs)
+        contexto["proyectos"] = [
+            {
+                "nombre": "Sitio Personal",
+                "descripcion": "Sitio web modular con vistas basadas en clases y herencia de plantillas.",
+                "tecnologias": "Django, HTML5, CSS3, Gunicorn, Nginx",
+            },
+            {
+                "nombre": "Tablero de Mensajes",
+                "descripcion": "Aplicación web con base de datos para registrar y consultar publicaciones.",
+                "tecnologias": "Django ORM, SQLite/PostgreSQL, Admin",
+            },
+            {
+                "nombre": "Blog y Periódico",
+                "descripcion": "Plataforma completa de artículos con autenticación, permisos y comentarios.",
+                "tecnologias": "Django Auth, Bootstrap, SMTP",
+            },
+        ]
+        return contexto
+
+
+class VistaPaginaCuadrado(TemplateView):
+    template_name = "paginas/cuadrado.html"
+
+    def get_context_data(self, **kwargs):
+        contexto = super().get_context_data(**kwargs)
+        numero = self.kwargs.get("numero", 0)
+        contexto["numero"] = numero
+        contexto["cuadrado"] = numero ** 2
+        return contexto

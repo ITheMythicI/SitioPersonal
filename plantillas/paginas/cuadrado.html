@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Cálculo de Cuadrado | Sitio Personal{% endblock titulo %}
+
+{% block contenido %}
+<h1>Cálculo de Cuadrado</h1>
+<p>El cuadrado de {{ numero }} es {{ cuadrado }}.</p>
+<p><a href="{% url 'inicio' %}">&larr; Volver al inicio</a></p>
+{% endblock contenido %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Proyectos | Sitio Personal{% endblock titulo %}
+
+{% block contenido %}
+<h1>Mis Proyectos</h1>
+<p>A continuación se listan algunos de los proyectos desarrollados en la materia Desarrollo Web FullStack 2:</p>
+
+<ul>
+    {% for proyecto in proyectos %}
+        <li>
+            <strong>{{ proyecto.nombre }}</strong>: {{ proyecto.descripcion }}
+            <em>(Tecnologías: {{ proyecto.tecnologias }})</em>
+        </li>
+    {% empty %}
+        <li>No hay proyectos disponibles en este momento.</li>
+    {% endfor %}
+</ul>
+{% endblock contenido %}
