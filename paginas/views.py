@@ -11,7 +11,7 @@ class VistaPaginaAcercaDe(TemplateView):
     def get_context_data(self, **kwargs):
         contexto = super().get_context_data(**kwargs)
         contexto["nombre"] = "Erick Gabriel Pérez Castro"
-        contexto["edad"] = 21
+        contexto["edad"] = 23
         return contexto
 
 
